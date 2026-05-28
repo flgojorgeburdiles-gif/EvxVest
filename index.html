@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Vestibular Clínica</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">document.addEventListener('DOMContentLoaded', () => {
+console.log('Sistema iniciado');
+showPage(0);
+});
+</script>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+margin:0;
+padding:20px;
+color:#222;
+}
+.container{
+max-width:1000px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:16px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.page{
+display:none;
+}
+
+.page.active{
+display:block !important;
+}
+h1,h2{
+color:#0b4f8a;
+}
+.section{
+margin-bottom:25px;
+}
+label{
+display:block;
+margin-top:10px;
+font-weight:bold;
+}
+input[type=text],input[type=date],input[type=number],textarea{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:8px;
+margin-top:5px;
+box-sizing:border-box;
+}
+textarea{
+min-height:100px;
+}
+.checkbox-group label,.radio-group label{
+font-weight:normal;
+display:block;
+margin-top:8px;
+}
+.buttons{
+display:flex;
+gap:10px;
+margin-top:30px;
+}
+button{
+flex:1;
+padding:14px;
+background:#0b4f8a;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+button:hover{
+background:#083b66;
+}
+.table-section{
+overflow-x:auto;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+}
+th{
+background:#eef4ff;
+}
+.footer{
+text-align:center;
+margin-top:40px;
+color:#777;
+font-size:14px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Evaluación Vestibular Clínica</h1>
+
+<form id="vestibularForm">
+
+<div class="page active">
+<h2>I. Identificación del Paciente</h2>
+<label>Nombre</label><input type="text" name="Nombre">
+<label>Edad</label><input type="number" name="Edad">
+<label>Fecha de nacimiento</label><input type="date" name="FechaNacimiento">
+<label>RUN</label><input type="text" name="RUN">
+<label>Fecha evaluación</label><input type="date" name="FechaEvaluacion">
+<label>Derivante</label><input type="text" name="Derivante">
+<label>Evaluador</label><input type="text" name="Evaluador">
+</div>
+
+<div class="page">
+<h2>II. Anamnesis Vestibular</h2>
+<label>Motivo de consulta</label>
+<textarea name="MotivoConsulta"></textarea>
+
+<label>Descripción del síntoma principal</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="Sintoma" value="Vértigo rotatorio"> Vértigo rotatorio</label>
+<label><input type="checkbox" name="Sintoma" value="Mareo"> Mareo</label>
+<label><input type="checkbox" name="Sintoma" value="Inestabilidad"> Inestabilidad</label>
+<label><input type="checkbox" name="Sintoma" value="Oscilopsia"> Oscilopsia</label>
+<label><input type="checkbox" name="Sintoma" value="Desequilibrio"> Desequilibrio</label>
+<label><input type="checkbox" name="Sintoma" value="Sensación de desmayo"> Sensación de desmayo</label>
+</div>
+
+<label>Inicio de síntomas</label>
+<div class="radio-group">
+<label><input type="radio" name="Inicio" value="Súbito"> Súbito</label>
+<label><input type="radio" name="Inicio" value="Gradual"> Gradual</label>
+</div>
+
+<label>Fecha aproximada de inicio</label>
+<input type="text" name="FechaInicio">
+
+<label>Duración de episodios</label>
+<div class="radio-group">
+<label><input type="radio" name="Duracion" value="Segundos"> Segundos</label>
+<label><input type="radio" name="Duracion" value="Minutos"> Minutos</label>
+<label><input type="radio" name="Duracion" value="Horas"> Horas</label>
+<label><input type="radio" name="Duracion" value="Días"> Días</label>
+<label><input type="radio" name="Duracion" value="Constante"> Constante</label>
+</div>
+</div>
+
+<div class="page">
+<h2>III. Factores y síntomas asociados</h2>
+<label>Factores desencadenantes</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="Factores" value="Cambios de posición"> Cambios de posición</label>
+<label><input type="checkbox" name="Factores" value="Girar en cama"> Girar en cama</label>
+<label><input type="checkbox" name="Factores" value="Levantarse"> Levantarse</label>
+<label><input type="checkbox" name="Factores" value="Movimientos cefálicos rápidos"> Movimientos cefálicos rápidos</label>
+<label><input type="checkbox" name="Factores" value="Ambientes visuales complejos"> Ambientes visuales complejos</label>
+<label><input type="checkbox" name="Factores" value="Estrés"> Estrés</label>
+</div>
+
+<label>Síntomas asociados</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="Asociados" value="Náuseas"> Náuseas</label>
+<label><input type="checkbox" name="Asociados" value="Vómitos"> Vómitos</label>
+<label><input type="checkbox" name="Asociados" value="Hipoacusia"> Hipoacusia</label>
+<label><input type="checkbox" name="Asociados" value="Tinnitus"> Tinnitus</label>
+<label><input type="checkbox" name="Asociados" value="Cefalea"> Cefalea</label>
+<label><input type="checkbox" name="Asociados" value="Fotofobia"> Fotofobia</label>
+<label><input type="checkbox" name="Asociados" value="Caídas"> Caídas</label>
+</div>
+
+<label>Medicamentos actuales</label>
+<textarea name="Medicamentos"></textarea>
+</div>
+
+<div class="page">
+<h2>IV. Evaluación Oculomotora y Vestibular</h2>
+<div class="table-section">
+<table>
+<tr><th>Prueba</th><th>Resultado</th><th>Observaciones</th></tr>
+<tr><td>Nistagmo espontáneo</td><td><input type="text" name="NistagmoEspontaneo"></td><td><input type="text" name="Obs1"></td></tr>
+<tr><td>Nistagmo evocado por la mirada</td><td><input type="text" name="NistagmoMirada"></td><td><input type="text" name="Obs2"></td></tr>
+<tr><td>Skew deviation test</td><td><input type="text" name="Skew"></td><td><input type="text" name="Obs3"></td></tr>
+<tr><td>Seguimiento lento</td><td><input type="text" name="Seguimiento"></td><td><input type="text" name="Obs4"></td></tr>
+<tr><td>Head Impulse Test</td><td><input type="text" name="HIT"></td><td><input type="text" name="Obs5"></td></tr>
+</table>
+</div>
+</div>
+
+<div class="page">
+<h2>V. Equilibrio y Marcha</h2>
+<div class="table-section">
+<table>
+<tr><th>Prueba</th><th>Resultado</th><th>Observaciones</th></tr>
+<tr><td>Romberg sensibilizado</td><td><input type="text" name="Romberg"></td><td><input type="text" name="Obs6"></td></tr>
+<tr><td>Unterberger-Fukuda</td><td><input type="text" name="Unterberger"></td><td><input type="text" name="Obs7"></td></tr>
+<tr><td>Marcha habitual</td><td><input type="text" name="Marcha"></td><td><input type="text" name="Obs8"></td></tr>
+<tr><td>Marcha en tándem</td><td><input type="text" name="Tandem"></td><td><input type="text" name="Obs9"></td></tr>
+<tr><td>Timed Up and Go</td><td><input type="text" name="TUG"></td><td><input type="text" name="Obs10"></td></tr>
+</table>
+</div>
+</div>
+
+<div class="page">
+<h2>VI. Pruebas Posicionales y Vestibulares</h2>
+<div class="table-section">
+<table>
+<tr><th>Prueba</th><th>Resultado</th><th>Observaciones</th></tr>
+<tr><td>Dix-Hallpike derecha</td><td><input type="text" name="DixDer"></td><td><input type="text" name="Obs11"></td></tr>
+<tr><td>Dix-Hallpike izquierda</td><td><input type="text" name="DixIzq"></td><td><input type="text" name="Obs12"></td></tr>
+<tr><td>Roll Test derecha</td><td><input type="text" name="RollDer"></td><td><input type="text" name="Obs13"></td></tr>
+<tr><td>Roll Test izquierda</td><td><input type="text" name="RollIzq"></td><td><input type="text" name="Obs14"></td></tr>
+<tr><td>Prueba calórica</td><td><input type="text" name="Calorica"></td><td><input type="text" name="Obs15"></td></tr>
+</table>
+</div>
+</div>
+
+<div class="page">
+<h2>VII. Impresión Clínica</h2>
+<textarea name="ImpresionClinica"></textarea>
+
+<h2>VIII. Plan de Manejo</h2>
+<div class="checkbox-group">
+<label><input type="checkbox" name="Plan" value="Rehabilitación vestibular"> Rehabilitación vestibular</label>
+<label><input type="checkbox" name="Plan" value="Maniobra de reposicionamiento"> Maniobra de reposicionamiento</label>
+<label><input type="checkbox" name="Plan" value="Derivación a ORL"> Derivación a ORL</label>
+<label><input type="checkbox" name="Plan" value="Derivación neurológica"> Derivación neurológica</label>
+<label><input type="checkbox" name="Plan" value="Exámenes complementarios"> Exámenes complementarios</label>
+<label><input type="checkbox" name="Plan" value="Educación y consejería"> Educación y consejería</label>
+</div>
+
+<label>Indicaciones</label>
+<textarea name="Indicaciones"></textarea>
+
+<h2>IX. Observaciones Generales</h2>
+<textarea name="Observaciones"></textarea>
+</div>
+
+<div class="buttons">
+<button type="button" onclick="prevPage()">Anterior</button>
+<button type="button" id="nextBtn" onclick="nextPage()">Siguiente</button>
+<button type="button" id="finishBtn" style="display:none;background:#1f7a3f;" onclick="finishEvaluation()">Finalizar evaluación</button>
+</div>
+
+</form>
+
+<div class="footer">
+Formulario clínico digital de evaluación vestibular fileciteturn0file0
+</div>
+</div>
+
+<script>
+
+let currentPage = 0;
+
+function getPages(){
+  return document.querySelectorAll('.page');
+}
+
+function showPage(pageIndex){
+  const pages = getPages();
+
+  pages.forEach((page, index) => {
+    if(index === pageIndex){
+      page.style.display = 'block';
+    } else {
+      page.style.display = 'none';
+    }
+  });
+
+  const nextBtn = document.getElementById('nextBtn');
+  const finishBtn = document.getElementById('finishBtn');
+
+  if(pageIndex === pages.length - 1){
+    nextBtn.style.display = 'none';
+    finishBtn.style.display = 'block';
+  } else {
+    nextBtn.style.display = 'block';
+    finishBtn.style.display = 'none';
+  }
+}
+
+function nextPage(){
+  const pages = getPages();
+
+  if(currentPage < pages.length - 1){
+    currentPage++;
+    showPage(currentPage);
+    window.scrollTo(0,0);
+  }
+}
+
+function prevPage(){
+  if(currentPage > 0){
+    currentPage--;
+    showPage(currentPage);
+    window.scrollTo(0,0);
+  }
+}
+
+async function downloadPDF(){
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+const form = document.getElementById('vestibularForm');
+const data = new FormData(form);
+
+const getAllValues = (name) => {
+return Array.from(document.querySelectorAll(`[name="${name}"]:checked`))
+.map(el => el.value)
+.filter(Boolean)
+.join(', ');
+};
+
+let y = 15;
+
+const addSectionTitle = (title) => {
+if(y > 250){
+doc.addPage();
+y = 15;
+}
+
+doc.setFillColor(11,79,138);
+doc.rect(10,y-6,190,10,'F');
+doc.setTextColor(255,255,255);
+doc.setFontSize(14);
+doc.text(title,12,y);
+y += 12;
+doc.setTextColor(0,0,0);
+};
+
+const addField = (label,value) => {
+if(!value) return;
+if(y > 270){
+doc.addPage();
+y = 15;
+}
+
+doc.setFontSize(11);
+doc.setFont(undefined,'bold');
+doc.text(label + ':',10,y);
+doc.setFont(undefined,'normal');
+
+const split = doc.splitTextToSize(String(value),130);
+doc.text(split,65,y);
+y += split.length * 6 + 2;
+};
+
+doc.setFontSize(20);
+doc.setTextColor(11,79,138);
+doc.text('Evaluación Vestibular Clínica',10,y);
+y += 12;
+
+doc.setDrawColor(11,79,138);
+doc.line(10,y,200,y);
+y += 10;
+
+doc.setTextColor(0,0,0);
+
+addSectionTitle('I. Identificación del Paciente');
+addField('Nombre',data.get('Nombre'));
+addField('Edad',data.get('Edad'));
+addField('Fecha de nacimiento',data.get('FechaNacimiento'));
+addField('RUN',data.get('RUN'));
+addField('Fecha evaluación',data.get('FechaEvaluacion'));
+addField('Derivante',data.get('Derivante'));
+addField('Evaluador',data.get('Evaluador'));
+
+addSectionTitle('II. Anamnesis Vestibular');
+addField('Motivo de consulta',data.get('MotivoConsulta'));
+addField('Síntoma principal',getAllValues('Sintoma'));
+addField('Inicio de síntomas',data.get('Inicio'));
+addField('Fecha aproximada de inicio',data.get('FechaInicio'));
+addField('Duración de episodios',data.get('Duracion'));
+
+addSectionTitle('III. Factores y Síntomas Asociados');
+addField('Factores desencadenantes',getAllValues('Factores'));
+addField('Síntomas asociados',getAllValues('Asociados'));
+addField('Medicamentos actuales',data.get('Medicamentos'));
+
+addSectionTitle('IV. Evaluación Oculomotora y Vestibular');
+addField('Nistagmo espontáneo',data.get('NistagmoEspontaneo'));
+addField('Nistagmo evocado por la mirada',data.get('NistagmoMirada'));
+addField('Skew deviation test',data.get('Skew'));
+addField('Seguimiento lento',data.get('Seguimiento'));
+addField('Head Impulse Test',data.get('HIT'));
+
+addSectionTitle('V. Evaluación del Equilibrio y Marcha');
+addField('Romberg sensibilizado',data.get('Romberg'));
+addField('Unterberger-Fukuda',data.get('Unterberger'));
+addField('Marcha habitual',data.get('Marcha'));
+addField('Marcha en tándem',data.get('Tandem'));
+addField('Timed Up and Go',data.get('TUG'));
+
+addSectionTitle('VI. Pruebas Posicionales y Vestibulares');
+addField('Dix-Hallpike derecha',data.get('DixDer'));
+addField('Dix-Hallpike izquierda',data.get('DixIzq'));
+addField('Roll Test derecha',data.get('RollDer'));
+addField('Roll Test izquierda',data.get('RollIzq'));
+addField('Prueba calórica',data.get('Calorica'));
+
+addSectionTitle('VII. Impresión Clínica');
+addField('Impresión clínica',data.get('ImpresionClinica'));
+
+addSectionTitle('VIII. Plan de Manejo');
+addField('Plan de manejo',getAllValues('Plan'));
+addField('Indicaciones',data.get('Indicaciones'));
+
+addSectionTitle('IX. Observaciones Generales');
+addField('Observaciones',data.get('Observaciones'));
+
+y += 20;
+if(y > 250){
+doc.addPage();
+y = 20;
+}
+
+doc.line(20,y,90,y);
+doc.line(120,y,190,y);
+y += 6;
+doc.text('Firma profesional',35,y);
+doc.text('Fecha',150,y);
+
+doc.save('Evaluacion_Vestibular_Clinica.pdf');
+}
+
+function finishEvaluation(){
+const confirmFinish = confirm('¿Desea finalizar la evaluación y descargar el PDF?');
+
+if(!confirmFinish){
+return;
+}
+
+localStorage.setItem('evaluacionVestibularGuardada','true');
+localStorage.setItem('ultimaEvaluacionVestibular', new Date().toISOString());
+
+downloadPDF();
+
+setTimeout(() => {
+alert('Evaluación finalizada y PDF descargado correctamente.');
+}, 500);
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  showPage(0);
+});
+
+</script>
+</body>
+</html>
